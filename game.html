@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Cup 2026 Higher or Lower</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #000000, #0a0a1a, #0d1b2a, #001219, #000000);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #fff;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+header {
+  text-align: center;
+  padding: 20px 15px;
+  width: 100%;
+  max-width: 800px;
+  z-index: 10;
+}
+
+.logo {
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #fff, #ffd700, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #aaa;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.racha-container {
+  text-align: center;
+  margin: 10px 0 20px;
+}
+
+.racha-label {
+  font-size: 0.75rem;
+  color: #888;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.racha-value {
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffd700, #ff8c00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.record-badge {
+  display: inline-block;
+  background: rgba(255, 215, 0, 0.2);
+  border: 1px solid #ffd700;
+  color: #ffd700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+main {
+  width: 100%;
+  max-width: 500px;
+  padding: 0 15px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cards-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 25px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: cardIn 0.5s ease-out;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--glow-color, #fff), transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.8;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.card-left {
+  --glow-color: var(--country-color, #ffd700);
+  box-shadow: 0 0 30px -10px var(--country-color, #ffd700);
+}
+
+.card-right {
+  --glow-color: var(--country-color, #ffd700);
+  box-shadow: 0 0 30px -10px var(--country-color, #ffd700);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.player-name {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+}
+
+.country-info {
+  text-align: right;
+}
+
+.flag {
+  font-size: 2.5rem;
+  line-height: 1;
+  display: block;
+}
+
+.country-name {
+  font-size: 0.75rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.position {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.value-display {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #ffd700;
+  letter-spacing: 2px;
+}
+
+.value-hidden {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #666;
+  letter-spacing: 8px;
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.vs-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #666;
+  letter-spacing: 3px;
+  padding: 5px 0;
+}
+
+.question {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 20px;
+  padding: 0 10px;
+  line-height: 1.4;
+}
+
+.question .highlight {
+  color: #ffd700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.btn {
+  flex: 1;
+  padding: 18px 20px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+.btn-mas {
+  background: linear-gradient(135deg, #00b894, #00a381);
+  box-shadow: 0 8px 20px -8px rgba(0, 184, 148, 0.5);
+}
+
+.btn-mas:hover { transform: translateY(-2px); box-shadow: 0 12px 25px -8px rgba(0, 184, 148, 0.7); }
+.btn-mas:active { transform: translateY(0); }
+
+.btn-menos {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  box-shadow: 0 8px 20px -8px rgba(231, 76, 60, 0.5);
+}
+
+.btn-menos:hover { transform: translateY(-2px); box-shadow: 0 12px 25px -8px rgba(231, 76, 60, 0.7); }
+.btn-menos:active { transform: translateY(0); }
+
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-10px); }
+  80% { transform: translateX(10px); }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  padding: 35px 25px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  animation: modalIn 0.4s ease-out;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.8) translateY(30px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #ff6b6b, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.modal .stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 25px 0;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #ffd700;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+.new-record {
+  background: linear-gradient(90deg, #ffd700, #ff8c00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  animation: recordPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes recordPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.btn-restart {
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  color: #000;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1rem;
+  font-weight: 900;
+  border-radius: 50px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.2s ease;
+}
+
+.btn-restart:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px -10px rgba(255, 215, 0, 0.6);
+}
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+}
+
+@media (min-width: 768px) {
+  .cards-wrapper {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .card {
+    flex: 1;
+  }
+  .vs-divider {
+    writing-mode: vertical-rl;
+    padding: 0 10px;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<header>
+  <div class="logo">⚽ World Cup 2026</div>
+  <div class="subtitle">Higher or Lower</div>
+</header>
+
+<div class="racha-container">
+  <div class="racha-label">Racha actual</div>
+  <div class="racha-value" id="rachaValue">0</div>
+  <div class="record-badge" id="recordBadge" style="display: none;">★ RÉCORD</div>
+</div>
+
+<main>
+  <div class="cards-wrapper">
+    <div class="card card-left" id="cardLeft" style="--country-color: #ffd700;">
+      <div class="card-header">
+        <div>
+          <div class="player-name" id="leftName">Jugador</div>
+          <div class="position" id="leftPos">POS</div>
+        </div>
+        <div class="country-info">
+          <span class="flag" id="leftFlag">🏳️</span>
+          <div class="country-name" id="leftCountry">PAÍS</div>
+        </div>
+      </div>
+      <div class="value-display" id="leftValue">€0M</div>
+    </div>
+
+    <div class="vs-divider">VS</div>
+
+    <div class="card card-right" id="cardRight" style="--country-color: #ffd700;">
+      <div class="card-header">
+        <div>
+          <div class="player-name" id="rightName">Jugador</div>
+          <div class="position" id="rightPos">POS</div>
+        </div>
+        <div class="country-info">
+          <span class="flag" id="rightFlag">🏳️</span>
+          <div class="country-name" id="rightCountry">PAÍS</div>
+        </div>
+      </div>
+      <div class="value-hidden" id="rightValue">???</div>
+    </div>
+  </div>
+
+  <div class="question">
+    ¿Vale MÁS o MENOS que <span class="highlight" id="compareName">[jugador]</span>?
+  </div>
+
+  <div class="buttons">
+    <button class="btn btn-menos" id="btnMenos">Menos ▼</button>
+    <button class="btn btn-mas" id="btnMas">Más ▲</button>
+  </div>
+</main>
+
+<div class="modal-overlay" id="gameOverModal">
+  <div class="modal">
+    <h2>¡Fin del partido!</h2>
+    <div id="newRecordText" class="new-record" style="display: none;">🏆 ¡NUEVO RÉCORD! 🏆</div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value" id="finalRacha">0</div>
+        <div class="stat-label">Racha</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="finalRecord">0</div>
+        <div class="stat-label">Récord</div>
+      </div>
+    </div>
+    <button class="btn-restart" id="btnRestart">Jugar de nuevo</button>
+  </div>
+</div>
+
+<script>
+const players = [
+  { name: "Mbappé", country: "Francia", flag: "🇫🇷", pos: "DEL", value: 180, color: "#002395" },
+  { name: "Haaland", country: "Noruega", flag: "🇳🇴", pos: "DEL", value: 180, color: "#ba0c2f" },
+  { name: "Bellingham", country: "Inglaterra", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", pos: "MED", value: 150, color: "#CE162E" },
+  { name: "Vinicius Jr", country: "Brasil", flag: "🇧🇷", pos: "DEL", value: 150, color: "#009c3b" },
+  { name: "Lamine Yamal", country: "España", flag: "🇪🇸", pos: "DEL", value: 150, color: "#AA151B" },
+  { name: "Kane", country: "Inglaterra", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", pos: "DEL", value: 130, color: "#CE162E" },
+  { name: "Saka", country: "Inglaterra", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", pos: "DEL", value: 120, color: "#CE162E" },
+  { name: "Rodri", country: "España", flag: "🇪🇸", pos: "MED", value: 120, color: "#AA151B" },
+  { name: "Rice", country: "Inglaterra", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", pos: "MED", value: 110, color: "#CE162E" },
+  { name: "Pedri", country: "España", flag: "🇪🇸", pos: "MED", value: 100, color: "#AA151B" },
+  { name: "Rodrygo", country: "Brasil", flag: "🇧🇷", pos: "DEL", value: 100, color: "#009c3b" },
+  { name: "Gvardiol", country: "Croacia", flag: "🇭🇷", pos: "DEF", value: 90, color: "#171796" },
+  { name: "Musiala", country: "Alemania", flag: "🇩🇪", pos: "MED", value: 90, color: "#000000" },
+  { name: "Raphinha", country: "Brasil", flag: "🇧🇷", pos: "DEL", value: 80, color: "#009c3b" },
+  { name: "Griezmann", country: "Francia", flag: "🇫🇷", pos: "DEL", value: 80, color: "#002395" },
+  { name: "Paqueta", country: "Brasil", flag: "🇧🇷", pos: "MED", value: 70, color: "#009c3b" },
+  { name: "Diaz", country: "Colombia", flag: "🇨🇴", pos: "DEL", value: 70, color: "#FCD116" },
+  { name: "Gundogan", country: "Alemania", flag: "🇩🇪", pos: "MED", value: 65, color: "#000000" },
+  { name: "Neymar", country: "Brasil", flag: "🇧🇷", pos: "DEL", value: 60, color: "#009c3b" },
+  { name: "Salah", country: "Egipto", flag: "🇪🇬", pos: "DEL", value: 60, color: "#c8102e" },
+  { name: "Osimhen", country: "Nigeria", flag: "🇳🇬", pos: "DEL", value: 60, color: "#008751" },
+  { name: "Bellingham", country: "Inglaterra", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", pos: "MED", value: 150, color: "#CE162E" },
+  { name: "Wirtz", country: "Alemania", flag: "🇩🇪", pos: "MED", value: 55, color: "#000000" },
+  { name: "Alvarez", country: "Argentina", flag: "🇦🇷", pos: "DEL", value: 55, color: "#74acdf" },
+  { name: "Zubimendi", country: "España", flag: "🇪🇸", pos: "MED", value: 55, color: "#AA151B" },
+  { name: "Di Maria", country: "Argentina", flag: "🇦🇷", pos: "DEL", value: 50, color: "#74acdf" },
+  { name: "Salah", country: "Egipto", flag: "🇪🇬", pos: "DEL", value: 50, color: "#c8102e" },
+  { name: "Nunez", country: "Uruguay", flag: "🇺🇾", pos: "DEL", value: 50, color: "#0038a8" },
+  { name: "Messi", country: "Argentina", flag: "🇦🇷", pos: "DEL", value: 50, color: "#74acdf" },
+  { name: "Suarez", country: "Uruguay", flag: "🇺🇾", pos: "DEL", value: 45, color: "#0038a8" },
+  { name: "Felix", country: "Portugal", flag: "🇵🇹", pos: "DEL", value: 45, color: "#006600" },
+  { name: "Leao", country: "Portugal", flag: "🇵🇹", pos: "DEL", value: 45, color: "#006600" },
+  { name: "Modric", country: "Croacia", flag: "🇭🇷", pos: "MED", value: 45, color: "#171796" },
+  { name: "Casemiro", country: "Brasil", flag: "🇧🇷", pos: "MED", value: 45, color: "#009c3b" },
+  { name: "Bellingham", country: "Inglaterra", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", pos: "MED", value: 150, color: "#CE162E" },
+  { name: "Bruno F", country: "Portugal", flag: "🇵🇹", pos: "MED", value: 40, color: "#006600" },
+  { name: "Cristiano", country: "Portugal", flag: "🇵🇹", pos: "DEL", value: 40, color: "#006600" },
+  { name: "Dybala", country: "Argentina", flag: "🇦🇷", pos: "DEL", value: 40, color: "#74acdf" },
+  { name: "Pulisic", country: "USA", flag: "🇺🇸", pos: "DEL", value: 38, color: "#002868" },
+  { name: "Dest", country: "USA", flag: "🇺🇸", pos: "DEF", value: 35, color: "#002868" },
+  { name: "McKennie", country: "USA", flag: "🇺🇸", pos: "MED", value: 35, color: "#002868" },
+  { name: "Ramos", country: "México", flag: "🇲🇽", pos: "DEL", value: 32, color: "#006847" },
+  { name: "Lozano", country: "México", flag: "🇲🇽", pos: "DEL", value: 30, color: "#006847" },
+  { name: "Martinez", country: "Argentina", flag: "🇦🇷", pos: "DEF", value: 30, color: "#74acdf" },
+  { name: "Romero", country: "Argentina", flag: "🇦🇷", pos: "DEF", value: 30, color: "#74acdf" },
+  { name: "Walker", country: "Inglaterra", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", pos: "DEF", value: 30, color: "#CE162E" },
+  { name: "Stones", country: "Inglaterra", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", pos: "DEF", value: 28, color: "#CE162E" },
+  { name: "Alaba", country: "Austria", flag: "🇦🇹", pos: "DEF", value: 25, color: "#ed2939" },
+  { name: "Lunin", country: "Ucrania", flag: "🇺🇦", pos: "POR", value: 25, color: "#0057b7" },
+  { name: "Courtois", country: "Bélgica", flag: "🇧🇪", pos: "POR", value: 25, color: "#ed2939" },
+  { name: "Ter Stegen", country: "Alemania", flag: "🇩🇪", pos: "POR", value: 25, color: "#000000" },
+  { name: "Donnarumma", country: "Italia", flag: "🇮🇹", pos: "POR", value: 22, color: "#009246" },
+  { name: "Ederson", country: "Brasil", flag: "🇧🇷", pos: "POR", value: 22, color: "#009c3b" },
+  { name: "Alisson", country: "Brasil", flag: "🇧🇷", pos: "POR", value: 20, color: "#009c3b" },
+  { name: "Molina", country: "Argentina", flag: "🇦🇷", pos: "DEF", value: 20, color: "#74acdf" },
+  { name: "Acuna", country: "Argentina", flag: "🇦🇷", pos: "DEF", value: 18, color: "#74acdf" },
+  { name: "Otamendi", country: "Argentina", flag: "🇦🇷", pos: "DEF", value: 18, color: "#74acdf" },
+  { name: "Pezzella", country: "Argentina", flag: "🇦🇷", pos: "DEF", value: 15, color: "#74acdf" },
+  { name: "Messi", country: "Argentina", flag: "🇦🇷", pos: "DEL", value: 50, color: "#74acdf" },
+  { name: "Cristiano", country: "Portugal", flag: "🇵🇹", pos: "DEL", value: 40, color: "#006600" },
+];
+
+// Eliminar duplicados manteniendo el primero
+const uniquePlayers = [];
+const seen = new Set();
+for (const p of players) {
+  const key = p.name + p.country;
+  if (!seen.has(key)) {
+    seen.add(key);
+    uniquePlayers.push(p);
+  }
+}
+
+const gameData = uniquePlayers;
+let racha = 0;
+let record = parseInt(localStorage.getItem('wc2026_record') || '0');
+let playerLeft = null;
+let playerRight = null;
+let isLocked = false;
+let hasGuessed = false;
+
+// Audio context
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playSound(type) {
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    
+    const now = ctx.currentTime;
+    
+    if (type === 'acierto') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(600, now);
+      osc.frequency.exponentialRampToValueAtTime(900, now + 0.1);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    } else if (type === 'fallo') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(200, now);
+      osc.frequency.exponentialRampToValueAtTime(100, now + 0.3);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+      osc.start(now);
+      osc.stop(now + 0.35);
+    } else if (type === 'record') {
+      const notes = [523, 659, 784, 1047];
+      notes.forEach((freq, i) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.type = 'sine';
+        o.frequency.value = freq;
+        const start = now + i * 0.12;
+        g.gain.setValueAtTime(0.15, start);
+        g.gain.exponentialRampToValueAtTime(0.01, start + 0.2);
+        o.start(start);
+        o.stop(start + 0.2);
+      });
+    }
+  } catch(e) {}
+}
+
+function getRandomPlayer(exclude1 = null, exclude2 = null) {
+  let available = gameData.filter(p => 
+    p !== exclude1 && p !== exclude2 && p.name !== (exclude1?.name) && p.name !== (exclude2?.name)
+  );
+  
+  // Evitar que el nuevo tenga el mismo valor que el izquierdo
+  if (exclude1) {
+    const diffValues = available.filter(p => p.value !== exclude1.value);
+    if (diffValues.length > 0) available = diffValues;
+  }
+  
+  if (available.length === 0) return gameData[Math.floor(Math.random() * gameData.length)];
+  return available[Math.floor(Math.random() * available.length)];
+}
+
+function updateRacha() {
+  document.getElementById('rachaValue').textContent = racha;
+  if (racha > 0 && racha >= record) {
+    document.getElementById('recordBadge').style.display = 'inline-block';
+  } else {
+    document.getElementById('recordBadge').style.display = 'none';
+  }
+}
+
+function animateValue(element, start, end, duration = 800) {
+  const startTime = performance.now();
+  const update = (currentTime) => {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(start + (end - start) * eased);
+    element.textContent = '€' + current + 'M';
+    if (progress < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+
+function revealValue(card, player) {
+  const valueEl = document.getElementById(card + 'Value');
+  valueEl.classList.remove('value-hidden');
+  valueEl.classList.add('value-display');
+  animateValue(valueEl, 0, player.value, 800);
+}
+
+function setCard(cardPrefix, player) {
+  document.getElementById(cardPrefix + 'Name').textContent = player.name;
+  document.getElementById(cardPrefix + 'Pos').textContent = player.pos;
+  document.getElementById(cardPrefix + 'Flag').textContent = player.flag;
+  document.getElementById(cardPrefix + 'Country').textContent = player.country;
+  const card = document.getElementById(cardPrefix === 'left' ? 'cardLeft' : 'cardRight');
+  card.style.setProperty('--country-color', player.color);
+}
+
+function updateQuestion() {
+  document.getElementById('compareName').textContent = playerLeft.name.toUpperCase();
+}
+
+function nextRound(winner) {
+  const oldRight = document.getElementById('cardRight');
+  oldRight.style.animation = 'none';
+  oldRight.offsetHeight;
+  oldRight.style.animation = 'cardIn 0.5s ease-out';
+  
+  if (winner === 'left') {
+    setCard('right', getRandomPlayer(playerLeft));
+    document.getElementById('rightValue').textContent = '???';
+    document.getElementById('rightValue').classList.add('value-hidden');
+    document.getElementById('rightValue').classList.remove('value-display');
+  } else {
+    setCard('left', playerRight);
+    document.getElementById('leftValue').textContent = '€' + playerRight.value + 'M';
+    playerLeft = playerRight;
+    setCard('right', getRandomPlayer(playerLeft));
+    document.getElementById('rightValue').textContent = '???';
+    document.getElementById('rightValue').classList.add('value-hidden');
+    document.getElementById('rightValue').classList.remove('value-display');
+  }
+  updateQuestion();
+}
+
+function checkAnswer(choice) {
+  if (isLocked || hasGuessed) return;
+  hasGuessed = true;
+  isLocked = true;
+  
+  const leftVal = playerLeft.value;
+  const rightVal = playerRight.value;
+  
+  revealValue('right', playerRight);
+  
+  const isCorrect = (choice === 'mas' && rightVal > leftVal) || (choice === 'menos' && rightVal < leftVal);
+  
+  setTimeout(() => {
+    if (isCorrect) {
+      racha++;
+      playSound('acierto');
+      updateRacha();
+      if (racha > record) {
+        record = racha;
+        localStorage.setItem('wc2026_record', record.toString());
+        if (racha > 1) {
+          playSound('record');
+          launchConfetti();
+        }
+      }
+      setTimeout(() => {
+        hasGuessed = false;
+        isLocked = false;
+        nextRound('left');
+      }, 600);
+    } else {
+      playSound('fallo');
+      const card = document.getElementById('cardRight');
+      card.classList.add('shake');
+      setTimeout(() => {
+        card.classList.remove('shake');
+        showGameOver();
+      }, 600);
+    }
+  }, 300);
+}
+
+function showGameOver() {
+  const modal = document.getElementById('gameOverModal');
+  document.getElementById('finalRacha').textContent = racha;
+  document.getElementById('finalRecord').textContent = record;
+  const newRec = document.getElementById('newRecordText');
+  if (racha > 0 && racha >= record && racha > parseInt(localStorage.getItem('wc2026_prev_record') || '0')) {
+    newRec.style.display = 'block';
+    launchConfetti();
+  } else {
+    newRec.style.display = 'none';
+  }
+  localStorage.setItem('wc2026_prev_record', record.toString());
+  modal.classList.add('active');
+}
+
+function initGame() {
+  racha = 0;
+  isLocked = false;
+  hasGuessed = false;
+  updateRacha();
+  
+  playerLeft = gameData[Math.floor(Math.random() * gameData.length)];
+  playerRight = getRandomPlayer(playerLeft);
+  
+  setCard('left', playerLeft);
+  setCard('right', playerRight);
+  
+  document.getElementById('leftValue').textContent = '€' + playerLeft.value + 'M';
+  document.getElementById('leftValue').classList.remove('value-hidden');
+  document.getElementById('leftValue').classList.add('value-display');
+  
+  document.getElementById('rightValue').textContent = '???';
+  document.getElementById('rightValue').classList.add('value-hidden');
+  document.getElementById('rightValue').classList.remove('value-display');
+  
+  updateQuestion();
+  document.getElementById('gameOverModal').classList.remove('active');
+}
+
+// Confetti
+const canvas = document.getElementById('confettiCanvas');
+const ctx = canvas.getContext('2d');
+let confettiParticles = [];
+let confettiRunning = false;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function launchConfetti() {
+  confettiParticles = [];
+  const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#ff9ff3', '#fff'];
+  for (let i = 0; i < 150; i++) {
+    confettiParticles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      vx: (Math.random() - 0.5) * 4,
+      vy: Math.random() * 3 + 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      size: Math.random() * 6 + 2,
+      rotation: Math.random() * 360,
+      rotationSpeed: (Math.random() - 0.5) * 10
+    });
+  }
+  if (!confettiRunning) {
+    confettiRunning = true;
+    animateConfetti();
+  }
+}
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  let active = false;
+  confettiParticles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rotation += p.rotationSpeed;
+    if (p.y < canvas.height + 20) active = true;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation * Math.PI / 180);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+    ctx.restore();
+  });
+  if (active) {
+    requestAnimationFrame(animateConfetti);
+  } else {
+    confettiRunning = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+// Event listeners
+document.getElementById('btnMas').addEventListener('click', () => checkAnswer('mas'));
+document.getElementById('btnMenos').addEventListener('click', () => checkAnswer('menos'));
+document.getElementById('btnRestart').addEventListener('click', initGame);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') checkAnswer('mas');
+  if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') checkAnswer('menos');
+});
+
+// Iniciar juego
+initGame();
+</script>
+</body>
+</html>
